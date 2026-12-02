@@ -1,6 +1,5 @@
 import type { APIRoute } from "astro"
-import { get_proyect_by_name } from "@/services/projects"
-
+import { getfindProjectbyName } from "@/modules/projects";
 export const prerender = false;
 
 export const GET: APIRoute = async({params})=> {
@@ -20,7 +19,7 @@ export const GET: APIRoute = async({params})=> {
             )
         }
 
-        const serach_project=await get_proyect_by_name(project)
+        const serach_project=await getfindProjectbyName(project)
         return new Response(
             JSON.stringify(serach_project),
             {
