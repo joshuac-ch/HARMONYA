@@ -1,9 +1,9 @@
 import { getProjects } from "@/services/projects";
 import type { APIRoute } from "astro";
-
+import { getAllProject,getfindProject } from "@/modules/projects";
 export const GET: APIRoute = async()=> {
     try{
-        const projects=await getProjects()
+        const projects=await getAllProject()
         return new Response(
             JSON.stringify(projects),
             {
